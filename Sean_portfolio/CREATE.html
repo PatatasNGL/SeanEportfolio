@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basketball Fundamentals: Passing, Dribbling, Shooting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#10202C; --paper:#F2F5F7; --card:#FFFFFF; --muted:#4A5B68; --line:#D3DCE3;
+  --ball:#C8401C; --paint:#0E7C86; --hero:#10202C; --hero-ink:#F2F5F7; --court:#9FB4C2; --ok:#12724A; --bad:#A4262C;
+  --head:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --body:"Atkinson Hyperlegible",Calibri,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--ink:#E8EEF2;--paper:#0C1620;--card:#15232F;--muted:#A5B5C1;--line:#2A3B49;--ball:#FF7A4D;--paint:#4CC3CC;--hero:#08111A;--hero-ink:#E8EEF2;--court:#5E7487;--ok:#5FD39A;--bad:#FF8D91;color-scheme:dark}
+}
+:root[data-theme="dark"]{--ink:#E8EEF2;--paper:#0C1620;--card:#15232F;--muted:#A5B5C1;--line:#2A3B49;--ball:#FF7A4D;--paint:#4CC3CC;--hero:#08111A;--hero-ink:#E8EEF2;--court:#5E7487;--ok:#5FD39A;--bad:#FF8D91;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ball);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);padding:28px 0 56px}
+.nav{display:flex;gap:20px;align-items:center;justify-content:space-between;margin-bottom:40px;font-size:16px}
+.nav b{font-family:var(--head);font-size:24px;letter-spacing:.02em}
+.nav div{display:flex;gap:18px;flex-wrap:wrap}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;text-decoration:underline}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+h1{font-size:clamp(52px,9vw,96px);font-weight:700}
+h1 span{display:block}
+.lede{max-width:34em;font-size:20px;opacity:.92;margin:18px 0 26px}
+.picks{display:flex;gap:10px;flex-wrap:wrap}
+.picks button{font:700 20px var(--head);letter-spacing:.02em;padding:10px 20px;border-radius:999px;border:2px solid var(--court);background:transparent;color:var(--hero-ink);cursor:pointer;min-height:48px}
+.picks button[aria-selected="true"]{background:var(--ball);border-color:var(--ball);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .picks button[aria-selected="true"]{color:#08111A}}
+:root[data-theme="dark"] .picks button[aria-selected="true"]{color:#08111A}
+
+/* court */
+.court{width:100%;height:auto;display:block}
+.court .ln{fill:none;stroke:var(--court);stroke-width:2.5}
+.court .route{fill:none;stroke-width:5;stroke-linecap:round;opacity:.2;transition:opacity .25s}
+.court .dot{opacity:.2;transition:opacity .25s}
+.court[data-active="dribble"] [data-k="dribble"],.court[data-active="pass"] [data-k="pass"],.court[data-active="shoot"] [data-k="shoot"]{opacity:1}
+.court .lbl{font:700 15px var(--body);fill:var(--hero-ink);opacity:0;transition:opacity .25s}
+.court[data-active="dribble"] .lbl[data-k="dribble"],.court[data-active="pass"] .lbl[data-k="pass"],.court[data-active="shoot"] .lbl[data-k="shoot"]{opacity:1}
+
+/* sections */
+section{padding:56px 0}
+h2{font-size:clamp(36px,6vw,54px);margin-bottom:10px}
+.sub{color:var(--muted);max-width:36em;margin:0 0 28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px}
+.panel h3{font-size:34px;margin-bottom:6px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;margin-top:22px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 48px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--paint);color:var(--paper);font:700 20px/34px var(--head);text-align:center}
+ol.steps b{display:block}
+h4{font:700 24px var(--head);margin:0 0 6px}
+.side ul{margin:0 0 20px;padding-left:20px}
+.drill{background:var(--paper);border-radius:10px;padding:14px 16px;border:1px dashed var(--paint)}
+.drill p{margin:0}
+
+/* triple threat + rules */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.tile h3{font-size:30px;margin-bottom:6px}
+.tile p{margin:0;color:var(--muted)}
+.stance{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.stance ul{margin:0;padding-left:20px}
+
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px}
+.q p{margin:0 0 12px;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{font:inherit;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:46px}
+.opts button:hover:not(:disabled){border-color:var(--paint)}
+.opts button.right{border-color:var(--ok);background:var(--ok);color:var(--paper)}
+.opts button.wrong{border-color:var(--bad);color:var(--bad)}
+.fb{margin:10px 0 0;min-height:1.6em;color:var(--muted)}
+#score{font:700 28px var(--head);margin-top:8px}
+
+.care{background:var(--hero);color:var(--hero-ink)}
+.care .sub{color:var(--hero-ink);opacity:.85}
+.care .tile{background:transparent;border-color:var(--court)}
+.care .tile p{color:var(--hero-ink);opacity:.85}
+footer{padding:28px 0 40px;color:var(--muted);font-size:15px}
+
+@media (max-width:760px){
+  .hero-grid,.cols,.grid3,.stance{grid-template-columns:1fr}
+  .nav div{display:none}
+  .panel{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.court *{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <b>Basketball Fundamentals</b>
+      <div><a href="#skills">The three skills</a><a href="#stance">Ready position</a><a href="#rules">Rules</a><a href="#quiz">Quiz</a></div>
+    </nav>
+    <div class="hero-grid">
+      <div>
+        <h1><span>Pass it.</span><span>Dribble it.</span><span>Shoot it.</span></h1>
+        <p class="lede">Every great play starts with three skills. Pick one to see how it moves on the court, then learn the steps.</p>
+        <div class="picks" role="tablist" aria-label="Choose a skill">
+          <button role="tab" id="t-pass" aria-selected="true" aria-controls="panel" data-skill="pass">Passing</button>
+          <button role="tab" id="t-dribble" aria-selected="false" aria-controls="panel" data-skill="dribble" tabindex="-1">Dribbling</button>
+          <button role="tab" id="t-shoot" aria-selected="false" aria-controls="panel" data-skill="shoot" tabindex="-1">Shooting</button>
+        </div>
+      </div>
+      <svg id="court" class="court" data-active="pass" viewBox="0 0 400 360" role="img" aria-label="Half-court diagram showing a dribble, a pass and a shot toward the basket">
+        <rect class="ln" x="20" y="20" width="360" height="330"/>
+        <rect class="ln" x="150" y="190" width="100" height="160"/>
+        <path class="ln" d="M150 190 A50 50 0 0 1 250 190"/>
+        <path class="ln" d="M40 350 V300 A160 160 0 0 1 360 300 V350"/>
+        <line class="ln" x1="176" y1="332" x2="224" y2="332"/>
+        <circle class="ln" cx="200" cy="320" r="9" style="stroke:var(--ball)"/>
+        <g data-k="dribble" class="dot"><path class="route" data-k="dribble" style="stroke:var(--ball);stroke-dasharray:1 11" d="M70 300 C100 260 50 220 90 180"/><circle cx="70" cy="300" r="9" fill="var(--ball)"/></g>
+        <g data-k="pass" class="dot"><path class="route" data-k="pass" style="stroke:var(--paint);stroke-dasharray:14 9" d="M90 180 L286 140"/><circle cx="90" cy="180" r="9" fill="var(--paint)"/><circle cx="296" cy="138" r="9" fill="var(--paint)"/></g>
+        <g data-k="shoot" class="dot"><path class="route" data-k="shoot" style="stroke:#F2B632" d="M296 138 Q340 240 208 312"/><circle cx="296" cy="138" r="9" fill="#F2B632"/></g>
+        <text class="lbl" data-k="dribble" x="110" y="262">Dribble to move</text>
+        <text class="lbl" data-k="pass" x="130" y="136">Pass to a teammate</text>
+        <text class="lbl" data-k="shoot" x="270" y="250">Shoot</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="skills">
+  <div class="wrap">
+    <h2>Learn the skill</h2>
+    <p class="sub">Read the steps, check the common mistakes, then try the drill with a partner.</p>
+    <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="stance" style="padding-top:0">
+  <div class="wrap">
+    <div class="panel stance">
+      <div>
+        <h2>Start every skill in the ready position</h2>
+        <p class="sub" style="margin:0">Also called the triple threat, because from here you can pass, dribble or shoot.</p>
+      </div>
+      <ul>
+        <li>Feet shoulder-width apart</li>
+        <li>Knees bent</li>
+        <li>Ball held at your waist or chest</li>
+        <li>Eyes up, looking at the court</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="rules" style="padding-top:0">
+  <div class="wrap">
+    <h2>Three rules to keep the game fair</h2>
+    <p class="sub">Break one of these and the other team gets the ball.</p>
+    <div class="grid3">
+      <div class="tile"><h3>Traveling</h3><p>Taking steps without dribbling the ball.</p></div>
+      <div class="tile"><h3>Double dribble</h3><p>Dribbling with both hands, or starting to dribble again after you stopped.</p></div>
+      <div class="tile"><h3>Carrying</h3><p>Palming the ball while you dribble.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div class="wrap">
+    <h2>Check what you learned</h2>
+    <p class="sub">Four questions. Pick an answer to see right away if you got it.</p>
+    <div id="qs"></div>
+    <div id="score" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="care">
+  <div class="wrap">
+    <h2>Play safe. Play green.</h2>
+    <p class="sub">Good players look after themselves and the court.</p>
+    <div class="grid3">
+      <div class="tile"><h3>Warm up first</h3><p>Arm circles, high knees, side shuffles and a light jog get your body ready.</p></div>
+      <div class="tile"><h3>Drink water</h3><p>Hydrate before, during and after play. Rest if you feel dizzy, and tell your teacher about any injury.</p></div>
+      <div class="tile"><h3>Care for the court</h3><p>Bring a refillable bottle, use the bins, and repair or donate old balls instead of throwing them away.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">We play with skill, we play fair, we play with care for our planet.</div></footer>
+
+<script>
+var SK={
+pass:{t:"Passing",s:"A good pass gets the ball to a teammate fast and on target. Learn the chest pass first, then the bounce pass.",
+ steps:["<b>Get ready</b>Stand in the ready position with the ball at your chest and your fingers spread.","<b>Step and push</b>Step toward your target and push the ball out with both hands.","<b>Finish</b>Turn your thumbs down and follow through toward your teammate.","<b>Try the bounce pass</b>Same motion, but aim for the floor about two-thirds of the way to the receiver."],
+ mist:["Passing too hard or too soft","Passing without calling your teammate’s name","Not stepping toward the target"],
+ drill:"Stand with a partner and make 10 passes, mixing chest and bounce passes. Aim for at least 6 accurate passes."},
+dribble:{t:"Dribbling",s:"Dribbling lets you move with the ball while keeping control. Stay low and keep your eyes up.",
+ steps:["<b>Use your fingertips</b>Push the ball with your fingertips, not your palm.","<b>Keep it at waist height</b>Bend your knees and keep the ball low and close.","<b>Head up</b>Look at the court, not at the ball.","<b>Protect the ball</b>Use your off-hand and your body to keep the ball away from a defender."],
+ mist:["Looking down at the ball","Pushing the ball with one hand only","Slapping the ball with your palm"],
+ drill:"Dribble through 5 cones using your right hand, then come back with your left. Keep your head up the whole way."},
+shoot:{t:"Shooting",s:"The set shot is built on one memory trick: BEEF. Say it out loud as you shoot.",
+ steps:["<b>B is for Balance</b>Feet shoulder-width apart.","<b>E is for Eyes</b>Keep your eyes on the rim.","<b>E is for Elbow</b>Put your elbow under the ball and in line with the basket.","<b>F is for Follow-through</b>Snap your wrist so your hand “waves goodbye.”"],
+ mist:["Flat arm shots with no follow-through","Elbow pointing out to the side","Shooting before your feet are set"],
+ drill:"Start close to the hoop (use a lowered hoop or a box target if you need to). Take 5 shots and check all four BEEF points each time."}
+};
+var panel=document.getElementById("panel"),court=document.getElementById("court"),tabs=[].slice.call(document.querySelectorAll("[data-skill]"));
+function show(k){
+  var d=SK[k];court.setAttribute("data-active",k);
+  tabs.forEach(function(b){var on=b.dataset.skill===k;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+  panel.setAttribute("aria-labelledby","t-"+k);
+  panel.innerHTML="<h3>"+d.t+"</h3><p class='sub' style='margin:0'>"+d.s+"</p><div class='cols'><ol class='steps'>"+d.steps.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ol><div class='side'><h4>Common mistakes</h4><ul>"+d.mist.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul><div class='drill'><h4>Try this drill</h4><p>"+d.drill+"</p></div></div></div>";
+}
+tabs.forEach(function(b,i){
+  b.addEventListener("click",function(){show(b.dataset.skill)});
+  b.addEventListener("keydown",function(e){
+    var n=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!n)return;
+    var t=tabs[(i+n+3)%3];t.focus();show(t.dataset.skill);
+  });
+});
+show("pass");
+
+var Q=[
+ {q:"In a bounce pass, where should the ball hit the floor?",o:["Near your feet","About two-thirds of the way to the receiver","Behind the receiver"],a:1,e:"Aim two-thirds of the way so it reaches your teammate at waist height."},
+ {q:"When you dribble, which part of your hand do you use?",o:["The palm","Your wrist","Your fingertips"],a:2,e:"Fingertips give you control. Palming the ball is a carrying violation."},
+ {q:"What does the first E in BEEF stand for?",o:["Eyes on the rim","Elbow in line","Extend the legs"],a:0,e:"B is Balance, E is Eyes, E is Elbow, and F is Follow-through."},
+ {q:"You take steps without dribbling. Which violation is that?",o:["Traveling","Double dribble","Carrying"],a:0,e:"Steps without a dribble are traveling."}
+];
+var done=0,got=0,qs=document.getElementById("qs"),sc=document.getElementById("score");
+Q.forEach(function(it,qi){
+  var box=document.createElement("div");box.className="q";
+  box.innerHTML="<p>"+it.q+"</p><div class='opts'></div><p class='fb'></p>";
+  var wrap=box.querySelector(".opts"),fb=box.querySelector(".fb");
+  it.o.forEach(function(t,oi){
+    var b=document.createElement("button");b.textContent=t;
+    b.addEventListener("click",function(){
+      var all=[].slice.call(wrap.children);all.forEach(function(x){x.disabled=true});
+      all[it.a].classList.add("right");
+      if(oi===it.a){got++;fb.textContent="Correct. "+it.e}else{b.classList.add("wrong");fb.textContent="Not quite. "+it.e}
+      done++;if(done===Q.length)sc.textContent="Your score: "+got+" out of "+Q.length+(got===Q.length?". Great job, team!":". Review the steps above and try again.");
+    });
+    wrap.appendChild(b);
+  });
+  qs.appendChild(box);
+});
+</script>
+</body>
+</html>
